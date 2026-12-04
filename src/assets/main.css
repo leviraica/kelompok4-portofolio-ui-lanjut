@@ -66,3 +66,20 @@ h3 {
   background: var(--gold);
   color: var(--bg);
 }
+
+:root {
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --nav-height: 70px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
