@@ -31,7 +31,9 @@ watch(
 <template>
   <header class="navbar">
     <div class="container bar">
-      <RouterLink to="/" class="logo" @click="closeMenu">LE<span>SA</span></RouterLink>
+      <RouterLink to="/" class="wordmark" @click="closeMenu">
+        Levi <span class="amp">&amp;</span> Saskia
+      </RouterLink>
 
       <button
         type="button"
@@ -70,58 +72,62 @@ watch(
 
 <style scoped>
 .navbar {
-  position: fixed;
+  position: sticky;
   top: 0;
   width: 100%;
-  z-index: 10;
-  background: rgba(11, 16, 32, 0.85);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
+  z-index: 20;
+  background-color: var(--bg);
+  border-bottom: var(--border-width) solid var(--line);
 }
 
 .bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 70px;
+  min-height: var(--nav-height);
+  gap: var(--space-sm);
 }
 
-.logo {
-  font-family: var(--font-heading);
-  font-size: 1.6rem;
+.wordmark {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: -0.01em;
+  color: var(--text);
 }
 
-.logo span {
-  color: var(--gold);
+.wordmark .amp {
+  display: inline-block;
+  border-bottom: 2px solid var(--accent);
 }
 
 .nav-links {
   display: flex;
   align-items: center;
+  gap: 2rem;
 }
 
 .nav-links a {
-  margin-left: 2rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
+  font-size: 0.8125rem;
+  font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.14em;
   color: var(--muted);
-  padding-bottom: 0.25rem;
-  border-bottom: 1px solid transparent;
+  padding: 0.4rem 0;
+  border-bottom: 2px solid transparent;
   transition:
-    color 0.3s,
-    border-color 0.3s;
+    color 0.18s ease,
+    border-color 0.18s ease;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--gold);
+.nav-links a:hover {
+  color: var(--text);
+  border-bottom-color: var(--line);
 }
 
 .nav-links a.active {
-  border-bottom-color: var(--gold);
+  color: var(--text);
+  border-bottom-color: var(--accent);
 }
 
 .menu-toggle {
@@ -129,27 +135,27 @@ watch(
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 40px;
-  height: 40px;
-  padding: 8px;
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  background-color: var(--surface);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius);
   cursor: pointer;
 }
 
 .bar-line {
   display: block;
   width: 100%;
-  height: 1.5px;
-  background: var(--text);
+  height: 2px;
+  background-color: var(--text);
   transition:
-    transform 0.25s,
-    opacity 0.25s;
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .menu-toggle.is-open .bar-line:nth-child(1) {
-  transform: translateY(6.5px) rotate(45deg);
+  transform: translateY(7px) rotate(45deg);
 }
 
 .menu-toggle.is-open .bar-line:nth-child(2) {
@@ -157,7 +163,7 @@ watch(
 }
 
 .menu-toggle.is-open .bar-line:nth-child(3) {
-  transform: translateY(-6.5px) rotate(-45deg);
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 @media (max-width: 768px) {
@@ -168,14 +174,15 @@ watch(
   .nav-links {
     display: none;
     position: absolute;
-    top: 70px;
+    top: 100%;
     left: 0;
     right: 0;
     flex-direction: column;
     align-items: flex-start;
-    padding: 1rem 1.5rem 1.5rem;
-    background: rgba(11, 16, 32, 0.96);
-    border-bottom: 1px solid var(--line);
+    gap: 0;
+    padding: 0.5rem 1.5rem 1.25rem;
+    background-color: var(--bg);
+    border-bottom: var(--border-width) solid var(--line);
   }
 
   .nav-links.is-open {
@@ -183,10 +190,24 @@ watch(
   }
 
   .nav-links a {
-    margin-left: 0;
-    padding: 0.7rem 0;
     width: 100%;
-    font-size: 0.85rem;
+    padding: 0.85rem 0;
+    border-bottom: var(--border-width) solid var(--line);
+  }
+
+  .nav-links a:last-child {
+    border-bottom-color: transparent;
+  }
+
+  .nav-links a.active {
+    border-bottom: 2px solid var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links a,
+  .bar-line {
+    transition: none;
   }
 }
 </style>

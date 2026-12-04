@@ -1,21 +1,35 @@
 <script setup>
-const services = [
-  { no: '01', title: 'Web Development', desc: 'Website responsif dan cepat dengan Vue.js.' },
-  { no: '02', title: 'UI/UX Design', desc: 'Tampilan bersih dan nyaman dipakai.' },
-  { no: '03', title: 'Kolaborasi Tim', desc: 'Alur kerja rapi dengan Git dan GitHub.' },
+const areas = [
+  {
+    no: '01',
+    title: 'Desain UI/UX',
+    desc: 'Menyusun alur pengguna, wireframe, dan prototipe antarmuka yang mudah dipahami.',
+  },
+  {
+    no: '02',
+    title: 'Pengembangan Web',
+    desc: 'Membangun tampilan web responsif memakai Vue.js serta HTML dan CSS yang rapi.',
+  },
+  {
+    no: '03',
+    title: 'Analisis Sistem',
+    desc: 'Merapikan kebutuhan pengguna dan alur proses sebelum mulai menulis kode.',
+  },
 ]
 </script>
 
 <template>
   <section id="layanan" class="section">
     <div class="container">
-      <p class="section-label">Layanan</p>
-      <h2>Yang Kami Kerjakan</h2>
+      <div class="section-head">
+        <p class="section-label">Fokus Kerja</p>
+        <h2>Bidang yang kami pelajari</h2>
+      </div>
       <div class="grid">
-        <article v-for="s in services" :key="s.no" class="card">
-          <span class="no">{{ s.no }}</span>
-          <h3>{{ s.title }}</h3>
-          <p>{{ s.desc }}</p>
+        <article v-for="item in areas" :key="item.no" class="editorial-card card">
+          <span class="no">{{ item.no }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.desc }}</p>
         </article>
       </div>
     </div>
@@ -24,39 +38,57 @@ const services = [
 
 <style scoped>
 .section {
-  padding: 7rem 0;
+  padding: var(--space-xl) 0;
+  border-bottom: var(--border-width) solid var(--line);
 }
+
+.section-head {
+  margin-bottom: var(--space-lg);
+}
+
 h2 {
-  font-size: 2.5rem;
-  margin: 0.5rem 0 3rem;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  margin-top: var(--space-xs);
 }
+
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-md);
 }
+
 .card {
-  padding: 2.5rem 2rem;
-  border: 1px solid var(--line);
-  background: var(--bg-soft);
-  transition:
-    transform 0.3s,
-    border-color 0.3s;
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
 }
-.card:hover {
-  transform: translateY(-6px);
-  border-color: var(--gold);
-}
+
 .no {
-  color: var(--gold);
   font-family: var(--font-heading);
-  font-size: 1.2rem;
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--muted);
+  transition: color 0.2s ease;
 }
+
+.card:hover .no {
+  color: var(--accent);
+}
+
 h3 {
-  font-size: 1.4rem;
-  margin: 1rem 0 0.5rem;
+  font-size: 1.5rem;
+  margin-top: var(--space-xs);
 }
+
 p {
   color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .no {
+    transition: none;
+  }
 }
 </style>

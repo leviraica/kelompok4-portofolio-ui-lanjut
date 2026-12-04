@@ -1,68 +1,94 @@
 <template>
   <footer class="footer">
-    <div class="container">
-      <p class="brand">LE<span>SA</span></p>
-      <p class="names">Saskia &amp; Levi</p>
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <RouterLink to="/" class="wordmark">Levi &amp; Saskia</RouterLink>
+        <p class="subtitle">Portofolio Kelompok 4</p>
+      </div>
+
       <nav class="footer-nav" aria-label="Navigasi footer">
         <RouterLink to="/">Home</RouterLink>
         <RouterLink to="/about">About</RouterLink>
         <RouterLink to="/projects">Projects</RouterLink>
         <RouterLink to="/contact">Contact</RouterLink>
+        <a href="https://github.com/leviraica" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
       </nav>
-      <p class="copy">© 2026 LESA. Dibuat dengan Vue.js</p>
+
+      <p class="copy">&copy; 2026 Levi &amp; Saskia. Dibuat dengan Vue.js.</p>
     </div>
   </footer>
 </template>
 
 <style scoped>
 .footer {
-  padding: 3rem 0 2rem;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.85rem;
-  border-top: 1px solid var(--line);
+  margin-top: var(--space-xl);
+  padding: var(--space-lg) 0;
+  background-color: var(--surface);
+  border-top: var(--border-width) solid var(--line);
 }
 
-.brand {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.wordmark {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
   color: var(--text);
 }
 
-.brand span {
-  color: var(--gold);
-}
-
-.names {
-  font-family: var(--font-heading);
-  font-style: italic;
-  margin: 0.3rem 0 1.25rem;
+.subtitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
 }
 
 .footer-nav {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
+  gap: 0.75rem 1.75rem;
+  padding: var(--space-sm) 0;
+  border-top: var(--border-width) solid var(--line);
+  border-bottom: var(--border-width) solid var(--line);
 }
 
 .footer-nav a {
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
+  font-size: 0.8125rem;
+  font-weight: 700;
   text-transform: uppercase;
-  color: var(--muted);
-  transition: color 0.3s;
+  letter-spacing: 0.14em;
+  color: var(--text);
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.18s ease;
 }
 
 .footer-nav a:hover {
-  color: var(--gold);
+  border-bottom-color: var(--accent);
 }
 
 .copy {
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-nav a {
+    transition: none;
+  }
 }
 </style>

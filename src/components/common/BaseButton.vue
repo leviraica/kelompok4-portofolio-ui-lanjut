@@ -24,7 +24,7 @@ defineProps({
   <RouterLink
     v-if="to && !disabled"
     :to="to"
-    class="btn base-btn"
+    class="base-btn"
     :class="`btn--${variant}`"
   >
     <slot />
@@ -33,7 +33,7 @@ defineProps({
     v-else
     :type="type"
     :disabled="disabled"
-    class="btn base-btn"
+    class="base-btn"
     :class="[`btn--${variant}`, { 'btn--disabled': disabled }]"
   >
     <slot />
@@ -42,30 +42,48 @@ defineProps({
 
 <style scoped>
 .base-btn {
-  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
   font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius);
   cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .btn--primary {
-  background: var(--gold);
-  color: var(--bg);
-  font-weight: 500;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 .btn--primary:hover:not(:disabled) {
-  background: transparent;
-  color: var(--gold);
+  background-color: #c51626;
+  border-color: #c51626;
+  transform: translateY(-2px);
 }
 
 .btn--outline {
-  background: transparent;
-  color: var(--gold);
+  background-color: transparent;
+  border-color: var(--line);
+  color: var(--text);
 }
 
 .btn--outline:hover:not(:disabled) {
-  background: var(--gold);
-  color: var(--bg);
+  background-color: var(--surface);
+  border-color: var(--accent);
+  transform: translateY(-2px);
 }
 
 .btn--disabled,
@@ -73,5 +91,17 @@ defineProps({
   opacity: 0.45;
   cursor: not-allowed;
   pointer-events: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .base-btn {
+    transition: none;
+  }
+
+  .btn--primary:hover:not(:disabled),
+  .btn--outline:hover:not(:disabled) {
+    transform: none;
+  }
 }
 </style>
