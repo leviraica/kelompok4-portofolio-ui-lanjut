@@ -1,84 +1,85 @@
+
 <script setup>
+import { onMounted, computed } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useRouter } from 'vue-router'
+import { useProjectStore } from '../../stores/projectStore.js'
+import ProjectCard from '../projects/ProjectCard.vue'
+import StatusMessage from '../common/StatusMessage.vue'
 import BaseButton from '../common/BaseButton.vue'
 
-const projects = [
-  {
-    no: '01',
-    id: 'netra-dashboard',
-    title: 'NETRA Dashboard',
-    tag: 'UI/UX Design',
-    summary:
-      'Perancangan antarmuka dashboard informasi fulfillment dengan pendekatan User-Centered Design.',
-    techs: ['Figma', 'User-Centered Design', 'Wireframing', 'Usability Testing'],
-    featured: true,
-  },
-  {
-    no: '02',
-    id: 'si-pilah',
-    title: 'Si-Pilah',
-    tag: 'Proyek Kelompok',
-    summary:
-      'Aplikasi web pengelolaan sampah dengan alur status Pending, Proses, dan Selesai.',
-    techs: ['Laravel', 'PHP', 'Blade', 'Tailwind CSS', 'MySQL'],
-    featured: false,
-  },
-  {
-    no: '03',
-    id: 'livin-mandiri',
-    title: "Livin' by Mandiri (Akademik)",
-    tag: 'Proyek Kelompok',
-    summary:
-      'Project Tugas Besar Mata Kuliah Perancangan Interaksi. Detail tugasnya blm ditambah.',
-    techs: ['Figma (menunggu konfirmasi)'],
-    featured: false,
-  },
-]
+const router = useRouter()
+const store = useProjectStore()
+const { projects, loading, error } = storeToRefs(store)
+
+// Home hanya menampilkan 3 proyek pertama
+const featured = computed(() => projects.value.slice(0, 3))
+
+onMounted(() => {
+  if (store.projects.length === 0) store.loadProjects()
+})
+
+function openDetail(id) {
+  router.push(`/projects/${id}`)
+}
 </script>
 
 <template>
   <section id="proyek" class="section">
     <div class="container">
       <div class="section-head">
-        <p class="section-label">Proyek</p>
-        <h2>Proyek pilihan</h2>
+        <div class="heading-content">
+          <p class="section-label">Selected Works</p>
+          <h2>Proyek pilihan kami<span>.</span></h2>
+        </div>
+
+        <p class="section-description">
+          Beberapa karya dan proyek yang menjadi bagian dari proses
+          pembelajaran, eksplorasi, serta pengembangan kemampuan kami.
+        </p>
       </div>
 
-      <div class="bento-grid">
-        <article
-          v-for="project in projects"
-          :key="project.id"
-          class="editorial-card project-card"
-          :class="{ 'project-card--featured': project.featured }"
-        >
-          <RouterLink :to="`/projects/${project.id}`" class="cover-link">
-            <div class="cover-placeholder">
-              <span class="cover-text">Gambar menyusul</span>
-            </div>
-          </RouterLink>
+      <StatusMessage v-if="loading" type="loading">
+        Memuat proyek...
+      </StatusMessage>
 
-          <div class="project-content">
-            <div class="project-meta">
-              <span class="project-no">{{ project.no }}</span>
-              <span class="section-label">{{ project.tag }}</span>
-            </div>
+      <StatusMessage v-else-if="error" type="error">
+        {{ error }}
+        <template #action>
+          <BaseButton
+            variant="secondary"
+            @click="store.loadProjects()"
+          >
+            Coba lagi
+          </BaseButton>
+        </template>
+      </StatusMessage>
 
-            <h3>
-              <RouterLink :to="`/projects/${project.id}`">{{ project.title }}</RouterLink>
-            </h3>
+      <StatusMessage v-else-if="featured.length === 0" type="empty">
+        Belum ada proyek yang ditampilkan.
+      </StatusMessage>
 
-            <p class="summary">{{ project.summary }}</p>
-
-            <ul class="tech-list" aria-label="Teknologi dan alat">
-              <li v-for="tech in project.techs" :key="tech" class="chip">
-                {{ tech }}
-              </li>
-            </ul>
-          </div>
-        </article>
+      <div v-else class="grid">
+        <ProjectCard
+          v-for="(p, index) in featured"
+          :key="p.id"
+          :title="p.title"
+          :summary="p.summary"
+          :category="p.category"
+          :tech="p.tech"
+          :number="String(index + 1).padStart(2, '0')"
+          @select="openDetail(p.id)"
+        />
       </div>
 
-      <div class="section-action">
-        <BaseButton to="/projects" variant="primary">Lihat Semua Proyek</BaseButton>
+      <div class="section-footer">
+        <p class="footer-note">
+          Ingin melihat lebih banyak karya kami?
+        </p>
+
+        <BaseButton to="/projects" variant="primary">
+          Lihat Semua Proyek
+        </BaseButton>
       </div>
     </div>
   </section>
@@ -86,136 +87,79 @@ const projects = [
 
 <style scoped>
 .section {
-  padding: var(--space-xl) 0;
+  padding: clamp(4rem, 8vw, 7rem) 0;
   border-bottom: var(--border-width) solid var(--line);
 }
 
 .section-head {
-  margin-bottom: var(--space-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.heading-content {
+  max-width: 600px;
 }
 
 h2 {
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
-  margin-top: var(--space-xs);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.1;
+  margin-top: 0.7rem;
 }
 
-.bento-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-md);
-}
-
-.project-card {
-  padding: var(--space-md);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.project-card--featured {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-lg);
-}
-
-.cover-link {
-  display: block;
-}
-
-.cover-placeholder {
-  aspect-ratio: 16 / 10;
-  padding: var(--space-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background-color: var(--bg);
-  border: var(--border-width) dashed var(--line);
-  border-radius: var(--radius);
-  transition: border-color 0.2s ease;
-}
-
-.project-card:hover .cover-placeholder {
-  border-color: var(--accent);
-}
-
-.cover-text {
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--muted);
-}
-
-.project-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-sm);
-}
-
-.project-meta {
-  width: 100%;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-sm);
-}
-
-.project-no {
-  font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 4.5vw, 3.75rem);
-  line-height: 0.95;
+h2 span {
   color: var(--accent);
 }
 
-h3 {
-  font-size: clamp(1.45rem, 2.5vw, 2rem);
-}
-
-h3 a {
-  border-bottom: 2px solid transparent;
-  transition: border-color 0.18s ease;
-}
-
-h3 a:hover {
-  border-bottom-color: var(--accent);
-}
-
-.summary {
-  font-size: 0.95rem;
+.section-description {
+  max-width: 38ch;
   color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
 }
 
-.tech-list {
-  list-style: none;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.section-footer {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
 }
 
-.section-action {
-  margin-top: var(--space-lg);
+.footer-note {
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
-@media (max-width: 820px) {
-  .bento-grid,
-  .project-card--featured {
+@media (max-width: 900px) {
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
     grid-template-columns: 1fr;
   }
 
-  .project-card--featured {
-    grid-column: auto;
-    gap: var(--space-md);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cover-placeholder,
-  h3 a {
-    transition: none;
+  .section-footer {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 </style>
