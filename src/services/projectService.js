@@ -37,7 +37,9 @@ async function request(path, options = {}) {
 
   const headers = { ...options.headers }
   const token = getToken()
-  if (token) headers.Authorization = `Bearer ${token}`
+  if (token && !BASE_URL.includes('mockapi.io')) {
+    headers.Authorization = `Bearer ${token}`
+  }
 
   let response
   try {
@@ -80,5 +82,21 @@ export const fetchMembers = () => request('/members')
 export const updateMember = (id, data) => request(`/members/${id}`, jsonOptions('PUT', data))
 
 // ---------- Login admin ----------
-export const loginRequest = (username, password) =>
-  request('/login', jsonOptions('POST', { username, password }))
+export async function loginRequest(username, password) {
+  const envPassword = import.meta.env.VITE_ADMIN_PASSWORD
+  const envUser = import.meta.env.VITE_ADMIN_USER || 'admin'
+
+  // Saat memakai MockAPI (atau jika VITE_ADMIN_PASSWORD diisi di .env), validasi dilakukan di sisi client.
+  if (BASE_URL.includes('mockapi.io') || envPassword) {
+    await new Promise((resolve) => setTimeout(resolve, DELAY_MS))
+    if (!envPassword) {
+      throw new Error('Password admin belum diatur di .env (VITE_ADMIN_PASSWORD).')
+    }
+    if (username !== envUser || password !== envPassword) {
+      throw new Error('Username atau password salah.')
+    }
+    return { token: 'mockapi-session' }
+  }
+
+  return request('/login', jsonOptions('POST', { username, password }))
+}
