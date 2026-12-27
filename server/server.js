@@ -1,11 +1,12 @@
 
+/* global process */
 import http from 'node:http'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 
-const PORT = 3001
+const PORT = process.env.PORT || 3001
 const DIR = path.dirname(fileURLToPath(import.meta.url))
 const PROJECTS_FILE = path.join(DIR, 'db.json')
 const MEMBERS_FILE = path.join(DIR, 'members.json')
@@ -64,16 +65,35 @@ function isAuthed(req) {
 const text = (v) => String(v ?? '').trim()
 const list = (v) => (Array.isArray(v) ? v.map(text).filter(Boolean) : [])
 const validLink = (v) => v === '' || /^https?:\/\//i.test(v)
+const validMedia = (v) => v === '' || /^https?:\/\//i.test(v) || v.startsWith('/')
 const validEmail = (v) => v === '' || /^\S+@\S+\.\S+$/.test(v)
 const validPhone = (v) => v === '' || /^[+\d\s().-]{7,20}$/.test(v)
 
-function cleanProject(input) {
+function normalizeMedia(v) {
+  const cleaned = text(v).replace(/\\/g, '/')
+  if (!cleaned) return ''
+  if (/^https?:\/\//i.test(cleaned) || cleaned.startsWith('/')) return cleaned
+  return `/${cleaned}`
+}
+
+function normalizeProject(p) {
   return {
-    title: text(input.title),
-    summary: text(input.summary),
-    category: text(input.category),
-    tech: list(input.tech),
+    id: p.id,
+    title: text(p.title),
+    summary: text(p.summary),
+    category: text(p.category),
+    tech: list(p.tech),
+    background: text(p.background),
+    objective: text(p.objective),
+    features: list(p.features),
+    contribution: text(p.contribution),
+    image: normalizeMedia(p.image),
   }
+}
+
+function cleanProject(input) {
+  const { id: _ignored, ...rest } = normalizeProject({ id: 0, ...input })
+  return rest
 }
 
 // Bentuk lengkap data anggota.
@@ -90,7 +110,9 @@ function normalizeMember(m) {
     email: text(m.email),
     phone: text(m.phone),
     linkedin: text(m.linkedin),
+    github: text(m.github),
     website: text(m.website),
+    photo: normalizeMedia(m.photo),
   }
 }
 
@@ -134,7 +156,7 @@ const server = http.createServer(async (req, res) => {
     const id = match[2] ? Number(match[2]) : null
     const file = resource === 'projects' ? PROJECTS_FILE : MEMBERS_FILE
     const items = await readJson(file, [])
-    const shape = resource === 'members' ? normalizeMember : (x) => x
+    const shape = resource === 'members' ? normalizeMember : normalizeProject
 
     // Membaca data terbuka untuk semua pengunjung.
     if (req.method === 'GET' && id === null) {
@@ -178,9 +200,15 @@ const server = http.createServer(async (req, res) => {
         return send(res, 400, { message: 'Format nomor telepon tidak valid' })
       }
 
-      if (!validLink(data.linkedin) || !validLink(data.website)) {
+      if (!validLink(data.linkedin) || !validLink(data.github) || !validLink(data.website)) {
         return send(res, 400, {
           message: 'Tautan harus diawali http:// atau https://',
+        })
+      }
+
+      if (!validMedia(data.photo)) {
+        return send(res, 400, {
+          message: 'Foto profil harus berupa URL http(s) atau path diawali /',
         })
       }
 
@@ -196,6 +224,12 @@ const server = http.createServer(async (req, res) => {
       if (!data.title || !data.category) {
         return send(res, 400, {
           message: 'Judul dan kategori wajib diisi',
+        })
+      }
+
+      if (!validMedia(data.image)) {
+        return send(res, 400, {
+          message: 'Gambar proyek harus berupa URL http(s) atau path diawali /',
         })
       }
 
@@ -221,6 +255,12 @@ const server = http.createServer(async (req, res) => {
       if (!data.title || !data.category) {
         return send(res, 400, {
           message: 'Judul dan kategori wajib diisi',
+        })
+      }
+
+      if (!validMedia(data.image)) {
+        return send(res, 400, {
+          message: 'Gambar proyek harus berupa URL http(s) atau path diawali /',
         })
       }
 

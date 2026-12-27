@@ -35,10 +35,10 @@ async function submit() {
 <template>
   <section class="page">
     <div class="container">
-      <form class="card" novalidate @submit.prevent="submit">
+      <form class="editorial-card card" novalidate @submit.prevent="submit">
         <p class="section-label">Admin</p>
         <h1>Masuk</h1>
-        <p class="intro">Halaman ini khusus Saskia dan Levi untuk mengelola isi website.</p>
+        <p class="intro">Halaman ini khusus Levi dan Saskia untuk mengelola isi website.</p>
 
         <label>
           Username
@@ -64,68 +64,92 @@ async function submit() {
 
 <style scoped>
 .page {
-  padding: 11rem 0 6rem;
+  padding: var(--space-xl) 0 var(--space-lg);
 }
+
 .card {
   display: grid;
   gap: 1.2rem;
   max-width: 460px;
   margin: 0 auto;
-  padding: 2.5rem;
-  background: var(--bg-soft, #121833);
-  border: 1px solid var(--line, rgba(201, 169, 97, 0.25));
+  padding: var(--space-lg);
 }
+
+.card:hover {
+  transform: none;
+}
+
 h1 {
   font-size: clamp(2rem, 5vw, 2.75rem);
 }
+
 .intro {
-  color: var(--muted, #9a9fb2);
-  font-size: 0.9rem;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
+
 label {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.45rem;
   font-size: 0.85rem;
-  color: var(--muted, #9a9fb2);
+  font-weight: 500;
+  color: var(--muted);
 }
+
 input {
   padding: 0.8rem 1rem;
-  background: var(--bg, #0b1020);
-  border: 1px solid var(--line, rgba(201, 169, 97, 0.25));
-  color: inherit;
+  background-color: var(--bg);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
   font: inherit;
 }
+
 input:focus {
   outline: none;
-  border-color: var(--accent, var(--gold, #c9a961));
+  border-color: var(--accent);
 }
+
 .msg {
-  padding: 0.7rem 1rem;
+  padding: 0.75rem 1rem;
   font-size: 0.9rem;
-  color: #e57373;
-  border: 1px solid #e57373;
+  color: var(--text);
+  background-color: var(--bg);
+  border: var(--border-width) solid var(--accent);
+  border-radius: var(--radius);
 }
+
 .btn {
-  padding: 0.85rem 1.6rem;
-  background: var(--accent, var(--gold, #c9a961));
-  border: 1px solid var(--accent, var(--gold, #c9a961));
-  color: #fff;
-  font: inherit;
-  font-weight: 600;
+  padding: 0.85rem 1.5rem;
+  background-color: var(--accent);
+  border: var(--border-width) solid var(--accent);
+  border-radius: var(--radius);
+  color: var(--on-accent);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
 }
+
+.btn:hover:not(:disabled) {
+  background-color: #c51626;
+  border-color: #c51626;
+}
+
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
 .back {
   text-align: center;
   font-size: 0.85rem;
-  color: var(--muted, #9a9fb2);
+  color: var(--muted);
 }
+
 .back:hover {
-  color: var(--accent, var(--gold, #c9a961));
+  color: var(--text);
 }
 </style>

@@ -1,17 +1,15 @@
-
 <template>
   <footer class="footer">
     <div class="container footer-inner">
-
       <div class="footer-top">
         <div>
           <RouterLink to="/" class="wordmark">
-            Levi <span>&amp;</span> Saskia.
+            Levi <span class="amp">&amp;</span> Saskia
           </RouterLink>
-          <p class="subtitle">Creative Portfolio — Group 04</p>
+          <p class="subtitle">Portofolio Kelompok 4 — UI Lanjut</p>
         </div>
 
-        <span class="footer-label">DESIGN / DEVELOP / CREATE</span>
+        <span class="footer-label">DESAIN / WEB / ANALISIS</span>
       </div>
 
       <nav class="footer-nav" aria-label="Navigasi footer">
@@ -19,27 +17,19 @@
         <RouterLink to="/about">About</RouterLink>
         <RouterLink to="/projects">Projects</RouterLink>
         <RouterLink to="/contact">Contact</RouterLink>
-        <a
-          href="https://github.com/leviraica"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href="https://github.com/leviraica" target="_blank" rel="noopener noreferrer">
           GitHub ↗
         </a>
       </nav>
 
       <div class="footer-bottom">
-        <p class="copy">
-          © 2026 Levi &amp; Saskia. All rights reserved.
-        </p>
+        <p class="copy">&copy; 2026 Levi &amp; Saskia. Dibuat dengan Vue.js.</p>
 
         <RouterLink to="/login" class="admin-access">
-          <span class="lock-icon">⌑</span>
-          ADMIN ACCESS
-          <span class="admin-arrow">↗</span>
+          <span>ADMIN ACCESS</span>
+          <span class="admin-arrow" aria-hidden="true">↗</span>
         </RouterLink>
       </div>
-
     </div>
   </footer>
 </template>
@@ -47,16 +37,16 @@
 <style scoped>
 .footer {
   margin-top: var(--space-xl);
-  padding: 3rem 0 1.5rem;
-  background: #121110;
-  border-top: 1px solid #302b29;
-  color: #e8e3dc;
+  padding: var(--space-lg) 0 var(--space-md);
+  background-color: var(--surface);
+  border-top: var(--border-width) solid var(--line);
+  color: var(--text);
 }
 
 .footer-inner {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: var(--space-md);
 }
 
 .footer-top,
@@ -64,91 +54,90 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-sm);
 }
 
 .wordmark {
-  color: #e8e3dc;
-  font-size: 1.4rem;
-  font-weight: 800;
-  letter-spacing: -0.05em;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
 }
 
-.wordmark span {
-  color: #bd2636;
+.wordmark .amp {
+  display: inline-block;
+  border-bottom: 2px solid var(--accent);
 }
 
 .subtitle {
-  margin-top: 0.45rem;
-  color: #89817a;
-  font-size: 0.7rem;
-  letter-spacing: 0.13em;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .footer-label {
-  color: #77706a;
-  font-size: 0.62rem;
+  color: var(--muted);
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.16em;
 }
 
-/* NAVIGATION */
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem 2rem;
-  padding: 1.4rem 0;
-  border-top: 1px solid #302b29;
-  border-bottom: 1px solid #302b29;
+  gap: 0.75rem 1.75rem;
+  padding: var(--space-sm) 0;
+  border-top: var(--border-width) solid var(--line);
+  border-bottom: var(--border-width) solid var(--line);
 }
 
 .footer-nav a {
-  color: #aaa19a;
-  font-size: 0.72rem;
+  color: var(--text);
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  transition: color 0.2s;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.18s ease;
 }
 
 .footer-nav a:hover,
 .footer-nav a.router-link-active {
-  color: #e8e3dc;
+  border-bottom-color: var(--accent);
 }
 
-/* BOTTOM */
 .copy {
-  color: #77706a;
-  font-size: 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .admin-access {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.65rem 0.9rem;
-  border: 1px solid #39302d;
-  color: #aaa19a;
-  font-size: 0.65rem;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  transition: all 0.25s;
+  letter-spacing: 0.14em;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .admin-access:hover {
-  border-color: #bd2636;
-  color: #e8e3dc;
-}
-
-.lock-icon,
-.admin-arrow {
-  color: #bd5962;
-  font-size: 0.9rem;
+  border-color: var(--accent);
+  color: var(--text);
 }
 
 .admin-arrow {
-  transition: transform 0.2s;
+  color: var(--accent);
+  transition: transform 0.2s ease;
 }
 
 .admin-access:hover .admin-arrow {
@@ -167,7 +156,7 @@
   }
 
   .footer-nav {
-    gap: 1rem 1.3rem;
+    gap: 0.85rem 1.25rem;
   }
 }
 
@@ -176,6 +165,10 @@
   .admin-access,
   .admin-arrow {
     transition: none;
+  }
+
+  .admin-access:hover .admin-arrow {
+    transform: none;
   }
 }
 </style>

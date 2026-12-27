@@ -1,4 +1,3 @@
-
 <script setup>
 defineProps({
   modelValue: { type: String, default: '' },
@@ -10,7 +9,7 @@ const emit = defineEmits(['update:modelValue'])
 
 <template>
   <div class="search-wrapper">
-    <span class="search-icon" aria-hidden="true">⌕</span>
+    <span class="search-label" aria-hidden="true">CARI</span>
 
     <input
       class="search"
@@ -20,8 +19,6 @@ const emit = defineEmits(['update:modelValue'])
       aria-label="Cari proyek"
       @input="emit('update:modelValue', $event.target.value)"
     />
-
-    <span class="search-label">SEARCH</span>
   </div>
 </template>
 
@@ -29,55 +26,50 @@ const emit = defineEmits(['update:modelValue'])
 .search-wrapper {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-sm);
   width: 100%;
-  padding: 0.2rem 1rem;
-  background: #0e0d0c;
-  border: 1px solid #39302d;
-  transition: border-color 0.25s;
+  padding: 0.15rem 1rem;
+  background-color: var(--surface);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.2s ease;
 }
 
 .search-wrapper:focus-within {
-  border-color: #bd2636;
+  border-color: var(--accent);
 }
 
-.search-icon {
-  color: #bd5962;
-  font-size: 1.8rem;
-  line-height: 1;
+.search-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .search {
   flex: 1;
   min-width: 0;
-  padding: 0.9rem 0;
+  padding: 0.85rem 0;
   background: transparent;
   border: none;
   outline: none;
-  color: #e8e3dc;
-  font: inherit;
-  font-size: 0.9rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
 }
 
 .search::placeholder {
-  color: #77706a;
-}
-
-.search-label {
-  color: #77706a;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
+  color: var(--muted);
 }
 
 .search::-webkit-search-cancel-button {
   cursor: pointer;
-  filter: grayscale(1);
 }
 
-@media (max-width: 520px) {
-  .search-label {
-    display: none;
+@media (prefers-reduced-motion: reduce) {
+  .search-wrapper {
+    transition: none;
   }
 }
 </style>

@@ -29,8 +29,8 @@ function openDetail(id) {
     <div class="container">
       <div class="section-head">
         <div class="heading-content">
-          <p class="section-label">Selected Works</p>
-          <h2>Proyek pilihan kami<span>.</span></h2>
+          <p class="section-label">Proyek Pilihan</p>
+          <h2>Karya &amp; proyek kami<span>.</span></h2>
         </div>
 
         <p class="section-description">
@@ -47,7 +47,7 @@ function openDetail(id) {
         {{ error }}
         <template #action>
           <BaseButton
-            variant="secondary"
+            variant="outline"
             @click="store.loadProjects()"
           >
             Coba lagi
@@ -67,6 +67,7 @@ function openDetail(id) {
           :summary="p.summary"
           :category="p.category"
           :tech="p.tech"
+          :image="p.image"
           :number="String(index + 1).padStart(2, '0')"
           @select="openDetail(p.id)"
         />

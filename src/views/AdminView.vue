@@ -43,6 +43,11 @@ const emptyProject = () => ({
   summary: '',
   category: '',
   tech: '',
+  background: '',
+  objective: '',
+  features: '',
+  contribution: '',
+  image: '',
 })
 
 const form = reactive(emptyProject())
@@ -68,6 +73,11 @@ function startEdit(project) {
   form.summary = project.summary
   form.category = project.category
   form.tech = project.tech.join(', ')
+  form.background = project.background || ''
+  form.objective = project.objective || ''
+  form.features = Array.isArray(project.features) ? project.features.join(', ') : ''
+  form.contribution = project.contribution || ''
+  form.image = project.image || ''
   formError.value = ''
   notice.value = ''
   window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -90,6 +100,14 @@ async function submit() {
       .split(',')
       .map((t) => t.trim())
       .filter(Boolean),
+    background: form.background.trim(),
+    objective: form.objective.trim(),
+    features: form.features
+      .split(',')
+      .map((f) => f.trim())
+      .filter(Boolean),
+    contribution: form.contribution.trim(),
+    image: form.image.trim(),
   }
 
   saving.value = true
@@ -139,7 +157,9 @@ const emptyMember = () => ({
   email: '',
   phone: '',
   linkedin: '',
+  github: '',
   website: '',
+  photo: '',
 })
 
 const memberForm = reactive(emptyMember())
@@ -165,7 +185,9 @@ function selectMember(m) {
     email: m.email || '',
     phone: m.phone || '',
     linkedin: m.linkedin || '',
+    github: m.github || '',
     website: m.website || '',
+    photo: m.photo || '',
   })
 
   newInterest.value = ''
@@ -238,7 +260,9 @@ async function submitMember() {
     email: memberForm.email.trim(),
     phone: memberForm.phone.trim(),
     linkedin: memberForm.linkedin.trim(),
+    github: memberForm.github.trim(),
     website: memberForm.website.trim(),
+    photo: memberForm.photo.trim(),
   }
 
   savingMember.value = true
@@ -270,10 +294,10 @@ onMounted(async () => {
       <!-- HEADER -->
       <header class="admin-header">
         <div>
-          <p class="section-label">LESA / ADMINISTRATION</p>
+          <p class="section-label">KELOMPOK 04 / ADMIN</p>
           <h1>Dashboard <span>Admin.</span></h1>
           <p class="header-description">
-            Kelola informasi anggota dan proyek website LESA melalui halaman ini.
+            Kelola informasi anggota dan proyek website Levi &amp; Saskia melalui halaman ini.
           </p>
         </div>
 
@@ -425,6 +449,16 @@ onMounted(async () => {
                       type="text"
                       placeholder="Contoh: UI/UX Designer"
                     />
+                  </label>
+
+                  <label class="full-field">
+                    URL / Path Foto Profil
+                    <input
+                      v-model="memberForm.photo"
+                      type="text"
+                      placeholder="/img/levi.png atau https://..."
+                    />
+                    <small>Taruh file foto di folder public/img/ lalu isi /img/nama-file.png</small>
                   </label>
                 </div>
               </div>
@@ -610,6 +644,15 @@ onMounted(async () => {
                   </label>
 
                   <label>
+                    GitHub
+                    <input
+                      v-model="memberForm.github"
+                      type="url"
+                      placeholder="https://github.com/username"
+                    />
+                  </label>
+
+                  <label>
                     Personal Website
                     <span class="optional-label">Optional</span>
                     <input
@@ -723,6 +766,52 @@ onMounted(async () => {
               />
               <small>Pisahkan setiap teknologi menggunakan tanda koma.</small>
             </label>
+
+            <label class="full-field">
+              Latar Belakang
+              <textarea
+                v-model="form.background"
+                rows="3"
+                placeholder="Masalah atau konteks mengapa proyek ini dibuat..."
+              ></textarea>
+            </label>
+
+            <label class="full-field">
+              Tujuan Proyek
+              <textarea
+                v-model="form.objective"
+                rows="3"
+                placeholder="Tujuan utama yang ingin dicapai..."
+              ></textarea>
+            </label>
+
+            <label class="full-field">
+              Fitur Utama
+              <input
+                v-model="form.features"
+                type="text"
+                placeholder="Pencarian proyek, Filter kategori, Halaman admin"
+              />
+              <small>Pisahkan setiap fitur menggunakan tanda koma.</small>
+            </label>
+
+            <label class="full-field">
+              Kontribusi Anggota
+              <textarea
+                v-model="form.contribution"
+                rows="3"
+                placeholder="Contoh: Levi (UI/UX & Frontend), Saskia (API & State Management)..."
+              ></textarea>
+            </label>
+
+            <label class="full-field">
+              URL Gambar / Dokumentasi Visual
+              <input
+                v-model="form.image"
+                type="text"
+                placeholder="https://... atau /images/proyek.png"
+              />
+            </label>
           </div>
 
           <p v-if="formError" class="msg error" role="alert">
@@ -824,7 +913,7 @@ onMounted(async () => {
       </div>
 
       <footer class="admin-footer">
-        <span>LESA ADMIN PANEL</span>
+        <span>PANEL ADMIN KELOMPOK 04</span>
         <span>Content Management System</span>
       </footer>
     </div>

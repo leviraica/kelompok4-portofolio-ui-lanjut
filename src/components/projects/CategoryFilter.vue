@@ -1,4 +1,3 @@
-
 <script setup>
 defineProps({
   categories: { type: Array, default: () => [] },
@@ -32,39 +31,37 @@ const emit = defineEmits(['update:modelValue'])
 }
 
 .filter-item {
-  position: relative;
-  padding: 0.65rem 1rem;
-  background: transparent;
-  border: 1px solid #39302d;
-  color: #aaa19a;
-  font: inherit;
-  font-size: 0.7rem;
+  padding: 0.6rem 1rem;
+  background-color: transparent;
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.25s;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease,
+    background-color 0.18s ease;
 }
 
 .filter-item:hover {
-  border-color: #8f2935;
-  color: #e8e3dc;
+  border-color: var(--accent);
+  color: var(--text);
 }
 
 .filter-item.active {
-  background: #bd2636;
-  border-color: #bd2636;
-  color: #fff0e9;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
-@media (max-width: 520px) {
-  .filter {
-    gap: 0.4rem;
-  }
-
+@media (prefers-reduced-motion: reduce) {
   .filter-item {
-    padding: 0.55rem 0.75rem;
-    font-size: 0.64rem;
+    transition: none;
   }
 }
 </style>

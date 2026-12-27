@@ -1,5 +1,5 @@
 // Semua permintaan ke API ada di sini.
-const BASE_URL = 'http://localhost:3001/api'
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api'
 
 // Jeda buatan supaya tampilan loading terlihat saat demo. Ubah jadi 0 untuk mematikan.
 const DELAY_MS = 500
@@ -35,7 +35,7 @@ export function clearToken() {
 async function request(path, options = {}) {
   await new Promise((resolve) => setTimeout(resolve, DELAY_MS))
 
-  const headers = { ...(options.headers || {}) }
+  const headers = { ...options.headers }
   const token = getToken()
   if (token) headers.Authorization = `Bearer ${token}`
 
