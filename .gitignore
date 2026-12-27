@@ -39,3 +39,10 @@ __screenshots__/
 *.timestamp-*-*.mjs
 
 docs-local/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+server/db.json
+server/members.json
