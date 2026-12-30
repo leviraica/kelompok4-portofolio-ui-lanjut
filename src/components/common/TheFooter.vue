@@ -17,7 +17,7 @@
         <RouterLink to="/about">About</RouterLink>
         <RouterLink to="/projects">Projects</RouterLink>
         <RouterLink to="/contact">Contact</RouterLink>
-        <a href="https://github.com/leviraica" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/leviraica/kelompok4-portofolio-ui-lanjut" target="_blank" rel="noopener noreferrer">
           GitHub ↗
         </a>
       </nav>
